@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор налогов для бизнеса | AccOne</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>AccOne</h1>
+                <p class="tagline">Бухгалтерский учет и налоговое консультирование</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h2>Калькулятор налогов для среднего бизнеса</h2>
+                <p>Рассчитайте основные налоговые обязательства вашего бизнеса в Узбекистане</p>
+            </section>
+
+            <section class="calculator">
+                <div class="calculator-form">
+                    <h3>Введите данные вашего бизнеса</h3>
+
+                    <div class="form-group">
+                        <label for="revenue">Выручка (доход), сум:</label>
+                        <input type="number" id="revenue" placeholder="Например: 500000000" min="0" step="1000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenses">Расходы, сум:</label>
+                        <input type="number" id="expenses" placeholder="Например: 300000000" min="0" step="1000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salaryFund">Фонд оплаты труда (ФОТ), сум:</label>
+                        <input type="number" id="salaryFund" placeholder="Например: 100000000" min="0" step="1000">
+                        <small>Общая сумма зарплат всех сотрудников</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vatType">Тип НДС:</label>
+                        <select id="vatType">
+                            <option value="withVAT">Плательщик НДС</option>
+                            <option value="withoutVAT">Не плательщик НДС</option>
+                        </select>
+                    </div>
+
+                    <button onclick="calculateTaxes()" class="calculate-btn">Рассчитать налоги</button>
+                </div>
+
+                <div class="results" id="results" style="display: none;">
+                    <h3>Результаты расчета</h3>
+
+                    <div class="result-item">
+                        <div class="result-label">Прибыль до налогообложения:</div>
+                        <div class="result-value" id="profit">0 сум</div>
+                    </div>
+
+                    <div class="result-item highlight">
+                        <div class="result-label">Налог на прибыль (15%):</div>
+                        <div class="result-value" id="profitTax">0 сум</div>
+                    </div>
+
+                    <div class="result-item highlight" id="vatRow">
+                        <div class="result-label">НДС (12% от выручки):</div>
+                        <div class="result-value" id="vat">0 сум</div>
+                    </div>
+
+                    <div class="result-item highlight">
+                        <div class="result-label">Социальный налог (25% от ФОТ):</div>
+                        <div class="result-value" id="socialTax">0 сум</div>
+                    </div>
+
+                    <div class="result-item highlight">
+                        <div class="result-label">НДФЛ (12% от ФОТ):</div>
+                        <div class="result-value" id="incomeTax">0 сум</div>
+                    </div>
+
+                    <div class="result-item total">
+                        <div class="result-label">Общая сумма налогов:</div>
+                        <div class="result-value" id="totalTax">0 сум</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Чистая прибыль после налогов:</div>
+                        <div class="result-value" id="netProfit">0 сум</div>
+                    </div>
+
+                    <div class="tax-burden">
+                        <div class="result-label">Налоговая нагрузка:</div>
+                        <div class="result-value" id="taxBurden">0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="disclaimer">
+                <h4>Важная информация</h4>
+                <p>Данный калькулятор предоставляет приблизительный расчет налоговых обязательств. Фактические суммы могут отличаться в зависимости от особенностей вашего бизнеса, применяемых льгот и других факторов.</p>
+                <p>Для точного расчета и оптимизации налогообложения обратитесь к специалистам AccOne.</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="contact-info">
+                <h4>Нужна помощь?</h4>
+                <p>Свяжитесь с нами для профессиональной консультации</p>
+                <p><strong>AccOne</strong> - Ваш надежный партнер в бухгалтерском учете</p>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 AccOne. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
